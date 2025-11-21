@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <title>Sistema de Usuarios</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+  <style>
+    .hidden { display: none; }
+    .section {
+      margin-top: 20px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      background-color: #f9f9f9;
+    }
+    .btn { margin-right: 10px; margin-bottom: 10px; }
+    h2 { color: #337ab7; margin-bottom: 20px; }
+    .welcome-section { text-align: center; padding: 40px 20px; }
+    .form-container { max-width: 600px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Sección de Inicio/Bienvenida -->
+  <div id="inicio" class="section welcome-section">
+    <h2>Bienvenido al Sistema de Usuarios</h2>
+    <p>Selecciona una opción para continuar:</p>
+
+    <button class="btn btn-primary" onclick="mostrarSeccion('registro')">Registrar usuario</button>
+
+    <!-- BOTÓN CORREGIDO PARA IR A log-pro.html -->
+    <button class="btn btn-success" onclick="location.href='log-pro.html'">Iniciar Sesión</button>
+
+    <button class="btn btn-info" onclick="location.href='usuarios.php'">Ver usuarios registrados</button>
+  </div>
+
+  <!-- Sección de Registro -->
+  <div id="registro" class="section hidden">
+    <div class="form-container">
+      <h2>Crea una cuenta</h2>
+      <form class="form-horizontal" action="registrar-usuario.php" method="post">
+        <div class="form-group">
+          <label class="control-label col-sm-3" for="username">Usuario:</label>
+          <div class="col-sm-9">
+            <input type="text" class="form-control" maxlength="20" placeholder="Ingresa tu usuario" name="username" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="control-label col-sm-3" for="email">Email:</label>
+          <div class="col-sm-9">
+            <input type="email" class="form-control" maxlength="50" placeholder="Ingresa tu email" name="email" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="control-label col-sm-3" for="pwd">Contraseña:</label>
+          <div class="col-sm-9">          
+            <input type="password" class="form-control" maxlength="30" placeholder="Ingresa una contraseña" name="password" required>
+          </div>
+        </div>
+
+        <div class="form-group">        
+          <div class="col-sm-offset-3 col-sm-9">
+            <div class="checkbox">
+              <label><input type="checkbox" name="remember"> Recordarme</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">        
+          <div class="col-sm-offset-3 col-sm-9">
+            <button type="submit" class="btn btn-primary">Crear Cuenta</button>
+            <button type="button" class="btn btn-default" onclick="mostrarSeccion('inicio')">Volver al Inicio</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+function mostrarSeccion(seccionId) {
+  document.querySelectorAll('.section').forEach(function(seccion) {
+    seccion.classList.add('hidden');
+  });
+  document.getElementById(seccionId).classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
